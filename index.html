@@ -169,6 +169,7 @@ nav button.on:before{content:"";position:absolute;top:0;width:28px;height:3px;bo
 .big-e{font-size:80px}.bounce{animation:bounce .8s}@keyframes bounce{30%{transform:scale(1.3) rotate(-8deg)}60%{transform:scale(.9) rotate(5deg)}}
 .xpbig{font-family:var(--disp);font-size:40px;font-weight:900;color:var(--gold);margin:4px 0}
 .tag{font-size:13px;font-weight:700;color:var(--acc)}
+.sug{border:1.5px dashed #FFE15A66;border-radius:12px;padding:8px 12px}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-160%);background:var(--chalk);color:#1a1020;padding:10px 18px;border-radius:99px;font-weight:800;z-index:60;transition:transform .35s cubic-bezier(.2,.9,.3,1.3);box-shadow:0 8px 30px #0008;max-width:90vw;text-align:center;font-size:14px}
 #toast.on{transform:translate(-50%,0)}
 #timer{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));background:var(--clay);color:#1a1020;border:0;border-radius:99px;padding:12px 18px;font-family:var(--disp);font-weight:800;font-size:20px;z-index:20;box-shadow:0 8px 30px #FF6B2C55}
@@ -306,6 +307,38 @@ const GROUPS=[
 // Pauta de Isidora Huerta (Nutri.huerta). Aceite: la distribución diaria suma ~5 cditas.
 const PAUTA={cer:4,vg:1,vl:2,fru:1,car:6,lac:2,ace:5,lip:0.5,dul:0};
 const PRESETS=[['🥤 Whey GoHard',{car:2}],['🥚 Huevo',{car:1}],['🥪 Pan de molde jamón-queso',{cer:1,car:1}],['🥛 Yogur',{lac:1}],['☕ Café con leche s/lactosa',{lac:0.5}],['🍎 Fruta',{fru:1}],['🥗 Ensalada',{vl:1}],['🍚 Arroz ¾ taza',{cer:1}],['🍗 Pollo 100 g',{car:2}]];
+// Diccionario de comidas chilenas → porciones de intercambio (aprox.). Más largo primero gana.
+const FOODS={
+ 'coca zero':{},'coca light':{},'bebida zero':{},'te sin azucar':{},'cafe sin azucar':{},
+ 'empanada de pino':{cer:2,car:1,ace:2},'empanada de queso':{cer:2,lac:1,ace:3},'empanada de mariscos':{cer:2,car:1,ace:2},'empanada':{cer:2,car:1,ace:2},
+ 'pan con mantequilla':{cer:2,ace:1},'pan con palta':{cer:2,lip:0.5},'pan con huevo':{cer:2,car:1,ace:1},'pan con jamon y queso':{cer:2,car:1,lac:1},'pan con queso':{cer:2,lac:1},'pan con jamon':{cer:2,car:1},
+ 'pan de molde':{cer:1},'rebanada de pan':{cer:0.5},'rebanada':{cer:0.5},'marraqueta':{cer:2},'hallulla':{cer:2},'pan integral':{cer:1},'pan pita':{cer:1},'pan':{cer:2},
+ 'tostada':{cer:0.5},'galletas de agua':{cer:1},'galleta de agua':{cer:0.5},'tortilla':{cer:1},'wrap':{cer:1},
+ 'mantequilla de mani':{lip:0.5},'mantequilla':{ace:1},'margarina':{ace:1},'mayonesa':{ace:2},'aceite':{ace:1},
+ 'palta':{lip:0.5},'almendras':{lip:0.5},'nueces':{lip:0.5},'mani':{lip:0.5},'frutos secos':{lip:0.5},
+ 'huevo':{car:1},'claras':{car:1},'jamon':{car:1},'pavo':{car:2},'pollo':{car:2},'pechuga':{car:2},'carne molida':{car:2},'carne':{car:2},'bistec':{car:2},'vacuno':{car:2},'cerdo':{car:2,ace:1},
+ 'atun':{car:2},'pescado':{car:2},'reineta':{car:2},'merluza':{car:2},'salmon':{car:2,ace:1},'mariscos':{car:2},'tofu':{car:1},
+ 'whey':{car:2},'proteina':{car:2},'shake':{car:2},'batido de proteina':{car:2},
+ 'cafe con leche':{lac:0.5},'leche':{lac:1},'yogurt':{lac:1},'yogur':{lac:1},'quesillo':{lac:1},'queso fresco':{lac:1},'queso':{lac:1},'cottage':{lac:1},
+ 'arroz':{cer:1},'fideos':{cer:2},'tallarines':{cer:2},'pasta':{cer:2},'spaghetti':{cer:2},'papas fritas':{cer:2,ace:3},'papas':{cer:1},'papa':{cer:1},'pure':{cer:1},'quinoa':{cer:1},'avena':{cer:1},'cereal':{cer:1},'choclo':{cer:1},'camote':{cer:1},
+ 'porotos':{cer:2,car:1},'lentejas':{cer:2,car:1},'garbanzos':{cer:2,car:1},'legumbres':{cer:2,car:1},
+ 'cazuela':{car:2,cer:1,vg:1},'charquican':{cer:1,vg:1,car:1},'pastel de choclo':{cer:2,car:2,ace:1},'lasana':{cer:2,car:1,lac:1,ace:1},'pizza':{cer:1.5,lac:1,ace:1},'completo':{cer:2,car:1,lip:1,ace:2},'sushi':{cer:3,car:1,ace:1},'sopaipilla':{cer:1,ace:2},'humita':{cer:2,ace:1},'sandwich':{cer:2,car:1},'sanguche':{cer:2,car:1},
+ 'ensalada':{vl:1},'lechuga':{vl:1},'tomate':{vl:1},'espinaca':{vl:1},'apio':{vl:1},'repollo':{vl:1},
+ 'brocoli':{vg:1},'zanahoria':{vg:1},'zapallo':{vg:1},'betarraga':{vg:1},'porotos verdes':{vg:1},'verduras':{vg:1},'coliflor':{vg:1},'champinones':{vg:1},
+ 'platano':{fru:2},'manzana':{fru:1},'naranja':{fru:1},'pera':{fru:1},'durazno':{fru:1},'frutillas':{fru:1},'uvas':{fru:1},'kiwi':{fru:1},'mandarina':{fru:1},'sandia':{fru:1},'melon':{fru:1},'fruta':{fru:1},'jugo':{fru:1,dul:0.5},
+ 'con azucar':{dul:0.5},'azucar':{dul:0.5},'coca':{dul:1.5},'bebida':{dul:1.5},'torta':{dul:2,cer:1},'kuchen':{dul:2,cer:1},'queque':{dul:1.5,cer:1},'alfajor':{dul:1.5},'galletas':{dul:1},'galleta':{dul:0.5},'chocolate':{dul:1},'helado':{dul:1.5},'brownie':{dul:1.5},'pastel':{dul:2},'dulce':{dul:1},'berlin':{dul:1.5,cer:1},
+};
+const NUMW={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,media:0.5,medio:0.5,'1/2':0.5};
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+function suggest(txt){let t=' '+norm(txt)+' ';const tot={},hits=[];
+ const dict=Object.assign({},FOODS,S.myFoods||{});const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+ for(const k of keys){const re=new RegExp('(?:(\\d+(?:[.,]\\d+)?|1/2|un|una|uno|dos|tres|cuatro|cinco|media|medio)\\s+)?'+k.split(' ').map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:e?s)?').join(' ')+'(?=[^a-z]|$)','g');
+  t=t.replace(re,(m,q)=>{let n=1;if(q)n=NUMW[q]??parseFloat(q.replace(',','.'));if(!(n>0))n=1;hits.push([k,n,!!(S.myFoods||{})[k]]);for(const[g,v]of Object.entries(dict[k]))tot[g]=(tot[g]||0)+v*n;return ' '})}
+ for(const g in tot)tot[g]=Math.round(tot[g]*2)/2;return{tot,hits}}
+function sugHTML(){const m=UI.draft;if(!m||!m.txt||m.txt.trim().length<3)return '<p class="muted xs">Escribe qué comiste y te sugiero las porciones ✨</p>';
+ const{tot,hits}=suggest(m.txt);if(!hits.length)return `<p class="xs" style="color:var(--marker)">No lo reconozco aún. Pon las porciones a mano y la próxima vez me lo sé 🧠</p>`;
+ const sum=GROUPS.filter(g=>tot[g[0]]).map(g=>g[1]+' '+fmtN(tot[g[0]])).join('  ')||'sin porciones (ej: bebida zero)';
+ return `<div class="sug"><div class="xs muted">Sugerencia (aprox.) · ${hits.map(h=>(h[1]!==1?fmtN(h[1])+' ':'')+h[0]+(h[2]?' ⭐':'')).join(' + ')}</div><div class="hand" style="font-size:22px">${sum}</div>${m.manual?'<button class="chip mt" data-a="msug">Usar sugerencia</button>':'<div class="xs muted">Ya lo rellené abajo. Revisa y ajusta con − +</div>'}</div>`}
 const SHOP={car:'pollo, huevos, atún al agua, carne molida magra',lac:'leche y yogur sin lactosa',cer:'avena, arroz, marraquetas',vg:'verduras congeladas, zapallo italiano, brócoli',vl:'lechuga, tomate, espinaca',fru:'manzanas, naranjas, frutillas',lip:'paltas, almendras',ace:'aceite de oliva'};
 
 const ACRO=[
@@ -517,7 +550,7 @@ function habitsCard(d){const w=S.water[d]||0,g=S.waterGoal,prot=macros(dayTot(d)
  <div class="teeth"><span>🦷 Lavar dientes</span><div class="row" style="gap:6px">${[1,2,3].map(i=>`<button class="tooth ${(S.teeth[d]||0)>=i?'on':''}" data-a="teeth" data-v="${i}">${i}</button>`).join('')}</div><b class="${(S.teeth[d]||0)>=3?'okc':''}">${S.teeth[d]||0}/3</b></div>
  <div class="hl">${Object.entries(HABITS).map(([id,[e,n,xp]])=>{const on=has('hab:'+id+':'+d);return `<button class="chip ${on?'on':''}" data-a="hab" data-id="${id}">${on?'✓':e} ${n} <small>+${xp}</small></button>`}).join('')}</div>
  <div class="mt"><div class="row sb sm"><span>🍗 Proteína estimada (de tus comidas)</span><b>${Math.round(prot)}/${pt} g</b></div><div class="bar sm" style="margin-top:6px"><i style="width:${pct(prot,pt)}%"></i></div></div></div>`}
-const LAUNCH=[['❤️','Salud','x-apple-health://'],['🧡','Strava','strava://'],['💚','Athlytic','shortcuts://run-shortcut?name='+encodeURIComponent('Abrir Athlytic')],['🛒','Compras','x-apple-reminderkit://'],['💰','Cuaderno','https://claude.ai/artifact/TdchBdDJ4oFArHu9YrdVVg'],['📁','Drive','googledrive://'],['⚡','Atajos','shortcuts://']];
+const LAUNCH=[['❤️','Salud','x-apple-health://'],['🧡','Strava','strava://'],['💚','Athlytic','shortcuts://run-shortcut?name='+encodeURIComponent('Abrir Athlytic')],['🛒','Compras','x-apple-reminderkit://'],['💰','Cuaderno','https://claude.ai/artifact/TdchBdDJ4oFArHu9YrdVVg'],['📁','Drive','https://drive.google.com/drive/folders/1kCagWRzeC5_ySWeKstMG3i0e0D2SiDpn'],['⚡','Atajos','shortcuts://']];
 function backupCard(){const su=lastSunday();if(su<S.created||S.backups[su])return '';return `<div class="card" style="border-color:#ffb020aa;background:#ffb02012"><b>💾 Recuerda hacer tu respaldo</b><p class="muted sm">Toca Guardar y elige Drive o Archivos. Tu progreso vive solo en este iPhone. (+10 XP)</p><div class="row gap"><button class="btn" data-a="bshare">Guardar respaldo</button><button class="btn ghost" data-a="bdone">✓ Ya lo hice</button></div></div>`}
 function lifeCard(d){const open=UI.lifeOpen||(new Date().getHours()<14?'am':'pm');
  const blocks=['am','pm','wk'].map(b=>{const it=lifeItems(b,d);if(!it.length)return '';const done=it.filter(x=>isDone(b,x.key,d)).length,full=done===it.length;
@@ -563,7 +596,9 @@ function petCard(){const m=petMood(),lv=Math.floor(actSet().size/5)+1;
 
 function vTrain(){const d=TODAY(),m=mission(d),day=UI.day||(DAYS[m]?m:'D1'),D=DAYS[day],W=S.workouts[d+':'+day]||{sets:{}},done=has(`gym:${d}:${day}`);
  const total=D.ex.reduce((a,e)=>a+parseInt(e[3]),0),cnt=Object.values(W.sets).reduce((a,r)=>a+r.filter(Boolean).length,0);
- return `<div class="chips">${Object.keys(DAYS).map(k=>`<button class="chip ${k===day?'on':''}" data-a="day" data-id="${k}">${DAYS[k].e} Día ${k[1]}</button>`).join('')}</div>
+ const ws=wkStart(d),doneW=k=>S.log.some(x=>x.type==='gym'&&x.day===k&&x.d>=ws),next=['D1','D2','D3','D4'].find(k=>!doneW(k));
+ const hint=DAYS[m]?`Hoy toca <b>Día ${m[1]} · ${DAYS[m].n}</b> según tu plan.`:`Hoy tu plan es <b>${PLAN_OPTS[S.plan[dowOf(d)]].replace(/^\S+\s/,'')}</b>, no gym.${next?` Si igual quieres entrenar, el que te falta esta semana es el <b>Día ${next[1]}</b>.`:' ¡Ya hiciste los 4 esta semana! 🏆'}`;
+ return `<p class="sm" style="margin:4px 2px 10px">${hint}</p><div class="chips">${Object.keys(DAYS).map(k=>`<button class="chip ${k===day?'on':''}" data-a="day" data-id="${k}">${DAYS[k].e} Día ${k[1]}${doneW(k)?' ✓':''}${k===m?' · hoy':''}</button>`).join('')}</div><p class="muted xs" style="margin:2px 2px 0">✓ = hecho esta semana</p>
  <div class="card"><div class="row sb"><h2>${D.e} ${D.n}</h2><b class="muted">${cnt}/${total}</b></div><div class="bar"><i style="width:${pct(cnt,total)}%"></i></div>
  <div class="row gap mt"><span class="muted xs">Descanso:</span>${[45,60,90].map(s=>`<button class="chip ${UI.rest===s?'on':''}" data-a="rest" data-v="${s}">${s} s</button>`).join('')}</div>
  <p class="muted xs">Al marcar una serie parte el cronómetro solo. Termina cada serie sintiendo que podías hacer 3 reps más 🧠</p></div>
@@ -593,11 +628,14 @@ function shopCard(){const days=[];for(let i=1;i<=7;i++){const d=addD(TODAY(),-i)
  if(days.length<3)return `<div class="card"><h3>🛒 Lista de compras inteligente</h3><p class="muted sm">Registra al menos 3 días y te digo qué grupos te están faltando para la compra. (${days.length}/3)</p><a class="btn ghost full lkbtn" href="x-apple-reminderkit://">🛒 Abrir mi lista "Compras" (Recordatorios)</a></div>`;
  const low=GROUPS.filter(g=>g[0]!=='dul'&&S.targets[g[0]]>0).map(g=>{let s=0;for(const d of days)s+=dayTot(d)[g[0]]||0;return[g,s/days.length/S.targets[g[0]]]}).filter(x=>x[1]<0.8);
  return `<div class="card"><h3>🛒 Para tu próxima compra</h3><a class="btn ghost full lkbtn" href="x-apple-reminderkit://">🛒 Abrir mi lista "Compras" (Recordatorios)</a><p class="muted xs">Según tus últimos ${days.length} días registrados</p>${low.length?low.map(([g,r])=>`<div class="grp"><span>${g[1]} ${g[2]}</span><span class="xs muted">${SHOP[g[0]]}</span><b>${Math.round(r*100)}%</b></div>`).join(''):'<p class="sm">✨ Vas cubriendo todos los grupos. ¡Compra lo de siempre!</p>'}</div>`}
+function recentFoods(){const seen=new Set(),out=[];const days=Object.keys(S.meals).sort().reverse();for(const d of days)for(const m of S.meals[d].slice().reverse()){const k=norm(m.txt);if(!k||seen.has(k))continue;seen.add(k);out.push(m);if(out.length>=8)return out}return out}
 function mealForm(){const m=UI.draft;return `<h2>🍽️ Registrar comida</h2>
  <div class="row gap"><input type="time" data-f="mtime" value="${m.time}"><select data-f="mname">${['Desayuno','Colación','Almuerzo','Colación tarde','Once','Cena','Picoteo'].map(n=>`<option ${n===m.name?'selected':''}>${n}</option>`).join('')}</select></div>
- <input class="full mt" data-f="mtxt" placeholder="¿Qué comiste? (ej: pollo con arroz)" value="${esc(m.txt)}">
+ <input class="full mt" data-f="mtxt" placeholder="¿Qué comiste? (ej: 2 empanadas de pino)" value="${esc(m.txt)}">
+ <div id="msug" class="mt">${sugHTML()}</div>
+ ${recentFoods().length?`<h3>Tus comidas frecuentes</h3><div class="chips wrap">${recentFoods().map((r,i)=>`<button class="chip" data-a="mrecent" data-i="${i}">${esc(r.txt)}</button>`).join('')}</div>`:''}
  <h3>Atajos</h3><div class="chips wrap">${PRESETS.map((p,i)=>`<button class="chip" data-a="preset" data-i="${i}">${p[0]}</button>`).join('')}</div>
- <h3>Porciones</h3>${GROUPS.map(g=>`<div class="step"><span>${g[1]} ${g[2]}</span><div><button class="rnd s" data-a="mstep" data-g="${g[0]}" data-v="-0.5">−</button><b>${fmtN(m.p[g[0]]||0)}</b><button class="rnd s" data-a="mstep" data-g="${g[0]}" data-v="0.5">+</button></div></div>`).join('')}
+ <h3>Porciones</h3>${GROUPS.map(g=>`<div class="step"><span>${g[1]} ${g[2]}</span><div><button class="rnd s" data-a="mstep" data-g="${g[0]}" data-v="-0.5">−</button><b id="st-${g[0]}">${fmtN(m.p[g[0]]||0)}</b><button class="rnd s" data-a="mstep" data-g="${g[0]}" data-v="0.5">+</button></div></div>`).join('')}
  <p class="muted xs">Tip: 1 porción de carne ≈ 50 g de pollo o 1 huevo. 1 scoop de whey = 2.</p>
  <button class="btn full big mt" data-a="msave">Guardar (+10 XP)</button>`}
 
@@ -617,7 +655,7 @@ function vYo(){const L=lvl(),r=rank(L.L),st=stats();
  ${trackCard()}
  <div class="card"><h3>🧾 Últimos logros</h3>${S.log.filter(x=>x.type!=='life'&&x.type!=='lb').slice(-15).reverse().map(x=>`<div class="hist"><span>${esc(x.label)}</span><span class="muted xs">${fmtDate(x.d)}</span><b>+${x.xp}</b></div>`).join('')||'<p class="muted sm">Aún vacío. ¡Tu primera misión te espera!</p>'}</div>
  <button class="btn ghost full" data-a="settings">⚙️ Ajustes, plan semanal y respaldo</button>
- <p class="muted xs center">Igna Quest v4 · Hecha para jugar, no para culparte 💛</p>`}
+ <p class="muted xs center">Igna Quest v6 · Hecha para jugar, no para culparte 💛</p>`}
 function settingsHTML(){const o=Object.entries(PLAN_OPTS);return `<h2>⚙️ Ajustes</h2>
  <h3>🗓️ Plan semanal</h3>${DN.map((n,i)=>`<div class="step"><span>${n}</span><select data-f="plan" data-i="${i}">${o.map(([k,v])=>`<option value="${k}" ${S.plan[i]===k?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')}
  <h3>🌿 Rutina de vida</h3><button class="btn ghost full" data-a="lmanage">Editar hábitos, tratamientos y blíster</button>
@@ -674,9 +712,12 @@ const ACT={
  gdone:x=>{const g=GUIDES[x.g];if(g.regla)toggleRegla();else toggleQ(g.q);closeSheet();render()},
  chest:()=>openChest(),
  meal:()=>{UI.draft={time:hhmm(),name:mealName(),txt:'',p:{}};openSheet(mealForm())},
- preset:x=>{const p=PRESETS[+x.i],nm=p[0].replace(/^\S+\s/,'');for(const[k,v]of Object.entries(p[1]))UI.draft.p[k]=(UI.draft.p[k]||0)+v;UI.draft.txt=UI.draft.txt?UI.draft.txt+' + '+nm:nm;openSheet(mealForm())},
- mstep:x=>{UI.draft.p[x.g]=Math.max(0,(UI.draft.p[x.g]||0)+Number(x.v));openSheet(mealForm())},
+ preset:x=>{UI.draft.manual=true;const p=PRESETS[+x.i],nm=p[0].replace(/^\S+\s/,'');for(const[k,v]of Object.entries(p[1]))UI.draft.p[k]=(UI.draft.p[k]||0)+v;UI.draft.txt=UI.draft.txt?UI.draft.txt+' + '+nm:nm;openSheet(mealForm())},
+ msug:()=>{UI.draft.p=suggest(UI.draft.txt).tot;UI.draft.manual=false;openSheet(mealForm())},
+ mrecent:x=>{const r=recentFoods()[+x.i];UI.draft.txt=r.txt;UI.draft.p=Object.assign({},r.p);UI.draft.manual=true;openSheet(mealForm())},
+ mstep:x=>{UI.draft.manual=true;UI.draft.p[x.g]=Math.max(0,(UI.draft.p[x.g]||0)+Number(x.v));openSheet(mealForm())},
  msave:()=>{const m=UI.draft,d=UI.fday||TODAY();if(!m.txt&&!Object.values(m.p).some(v=>v)){toast('Anota qué comiste o alguna porción 🙂');return}
+  const nt=norm(m.txt);if(m.manual&&nt&&nt.split(' ').length<=5&&!suggest(m.txt).hits.length&&Object.values(m.p).some(v=>v)){S.myFoods=S.myFoods||{};S.myFoods[nt]=Object.assign({},m.p);setTimeout(()=>toast('Aprendí "'+m.txt+'" ⭐'),900)}
   const id=Date.now().toString(36);(S.meals[d]=S.meals[d]||[]).push({id,time:m.time,name:m.name,txt:m.txt,p:m.p});save();closeSheet();
   addLog({k:'meal:'+id,type:'meal',label:'🍽️ '+m.name,xp:10,d});ensureAuto(d);render()},
  mdel:x=>{const d=UI.fday||TODAY();if(!confirm('¿Borrar esta comida?'))return;S.meals[d]=(S.meals[d]||[]).filter(m=>m.id!==x.id);rmLog('meal:'+x.id);save();ensureAuto(d);render()},
@@ -725,7 +766,7 @@ const ACT={
  reset:()=>{if(confirm('¿Borrar TODO tu progreso? No se puede deshacer.')&&confirm('¿Segura segura?')){S=defaults();save();closeSheet();render()}},
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=ACT[el.dataset.a];if(f)f(el.dataset,el)});
-document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!UI.draft)return;if(f==='mtxt')UI.draft.txt=e.target.value;if(f==='mtime')UI.draft.time=e.target.value;if(f==='mname')UI.draft.name=e.target.value});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f||!UI.draft)return;if(f==='mtxt'){UI.draft.txt=e.target.value;if(!UI.draft.manual){UI.draft.p=suggest(UI.draft.txt).tot;for(const g of GROUPS){const el=document.getElementById('st-'+g[0]);if(el)el.textContent=fmtN(UI.draft.p[g[0]]||0)}}const sb=$('#msug');if(sb)sb.innerHTML=sugHTML()}if(f==='mtime')UI.draft.time=e.target.value;if(f==='mname')UI.draft.name=e.target.value});
 document.addEventListener('change',e=>{const t=e.target,f=t.dataset.f;if(!f)return;
  if(f==='w'){S.lastW[t.dataset.id]=t.value.replace(',','.');save()}
  if(f==='plan'){S.plan[+t.dataset.i]=t.value;save();render()}
